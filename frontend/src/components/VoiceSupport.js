@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { Mic, MicOff, Phone, PhoneOff, MessageSquare, Volume2, VolumeX } from "lucide-react";
 import AgoraRTC from "agora-rtc-sdk-ng";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
@@ -366,142 +365,291 @@ const VoiceSupport = () => {
     }
   };
 
-  // Render connection button
-  const renderConnectionButton = () => {
-    if (connectionStatus === 'connecting') {
-      return (
-        <button
-          disabled
-          className="flex items-center gap-3 px-8 py-4 bg-blue-500 text-white rounded-lg font-medium opacity-50 cursor-not-allowed"
-          data-testid="connecting-button"
-        >
-          <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full"></div>
-          Connecting...
-        </button>
-      );
-    }
-
-    if (isConnected) {
-      return (
-        <button
-          onClick={endVoiceSession}
-          className="flex items-center gap-3 px-8 py-4 bg-red-500 hover:bg-red-600 text-white rounded-lg font-medium transition-colors"
-          data-testid="end-conversation-button"
-        >
-          <PhoneOff size={20} />
-          End Conversation
-        </button>
-      );
-    }
-
-    return (
-      <button
-        onClick={startVoiceSession}
-        className="flex items-center gap-3 px-8 py-4 bg-green-500 hover:bg-green-600 text-white rounded-lg font-medium transition-colors"
-        data-testid="start-conversation-button"
-      >
-        <Phone size={20} />
-        Start Voice Support
-      </button>
-    );
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full bg-white rounded-2xl shadow-2xl overflow-hidden">
+    <div style={{ 
+      minHeight: '100vh', 
+      background: 'linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%)',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      padding: '20px',
+      fontFamily: 'Arial, sans-serif'
+    }}>
+      <div style={{
+        maxWidth: '900px',
+        width: '100%',
+        backgroundColor: 'white',
+        borderRadius: '16px',
+        boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+        overflow: 'hidden'
+      }}>
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-6">
-          <h1 className="text-2xl font-bold mb-2" data-testid="app-title">
-            Agora AI Voice Support
+        <div style={{
+          background: 'linear-gradient(135deg, #3b82f6 0%, #6366f1 100%)',
+          color: 'white',
+          padding: '24px'
+        }}>
+          <h1 style={{ 
+            fontSize: '24px', 
+            fontWeight: 'bold', 
+            margin: '0 0 8px 0' 
+          }} data-testid="app-title">
+            🎤 Agora AI Voice Support
           </h1>
-          <p className="text-blue-100">
+          <p style={{ 
+            margin: 0, 
+            opacity: 0.9,
+            fontSize: '14px'
+          }}>
             Real-time voice conversation with AI-powered support agent
           </p>
         </div>
 
-        <div className="flex h-96">
+        <div style={{ display: 'flex', height: '400px' }}>
           {/* Avatar Section */}
-          <div className="w-1/2 bg-gray-100 flex flex-col items-center justify-center p-6">
-            <div className="text-center mb-6">
-              <h2 className="text-xl font-semibold text-gray-800 mb-2">AI Agent</h2>
+          <div style={{
+            width: '50%',
+            backgroundColor: '#f9fafb',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px'
+          }}>
+            <div style={{ textAlign: 'center', marginBottom: '24px' }}>
+              <h2 style={{ 
+                fontSize: '18px', 
+                fontWeight: '600', 
+                color: '#374151',
+                margin: '0 0 16px 0'
+              }}>
+                AI Agent
+              </h2>
               
               {/* Avatar */}
-              <div className="w-48 h-48 bg-gradient-to-br from-blue-400 to-indigo-500 rounded-lg flex items-center justify-center mb-4 shadow-lg relative">
-                <div className="text-white text-6xl">
-                  🤖
-                </div>
+              <div style={{
+                width: '120px',
+                height: '120px',
+                background: 'linear-gradient(135deg, #60a5fa 0%, #6366f1 100%)',
+                borderRadius: '12px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                margin: '0 auto 16px',
+                boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                position: 'relative'
+              }}>
+                <div style={{ fontSize: '48px' }}>🤖</div>
                 
                 {/* Agent status indicator */}
                 {agentConnected && (
-                  <div className="absolute -top-2 -right-2 w-6 h-6 bg-green-500 rounded-full border-2 border-white animate-pulse">
-                    <div className="w-full h-full bg-green-400 rounded-full animate-ping"></div>
-                  </div>
+                  <div style={{
+                    position: 'absolute',
+                    top: '-4px',
+                    right: '-4px',
+                    width: '16px',
+                    height: '16px',
+                    backgroundColor: '#10b981',
+                    borderRadius: '50%',
+                    border: '2px solid white'
+                  }}></div>
                 )}
               </div>
 
               {/* Connection Status */}
-              <div className="mb-4">
+              <div style={{ marginBottom: '20px' }}>
                 {isConnected ? (
-                  <div className="flex items-center justify-center gap-2 text-green-600 mb-2">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                    <span className="font-medium" data-testid="connection-status">Connected</span>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    color: '#059669',
+                    marginBottom: '8px'
+                  }}>
+                    <div style={{
+                      width: '8px',
+                      height: '8px',
+                      backgroundColor: '#10b981',
+                      borderRadius: '50%'
+                    }}></div>
+                    <span style={{ fontWeight: '500', fontSize: '14px' }} data-testid="connection-status">
+                      Connected
+                    </span>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-center gap-2 text-gray-500 mb-2">
-                    <div className="w-3 h-3 bg-gray-400 rounded-full"></div>
-                    <span data-testid="connection-status">Disconnected</span>
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    color: '#6b7280',
+                    marginBottom: '8px'
+                  }}>
+                    <div style={{
+                      width: '8px',
+                      height: '8px',
+                      backgroundColor: '#9ca3af',
+                      borderRadius: '50%'
+                    }}></div>
+                    <span style={{ fontSize: '14px' }} data-testid="connection-status">
+                      Disconnected
+                    </span>
                   </div>
                 )}
 
                 {/* Agent Status */}
                 {isConnected && (
-                  <div className="flex items-center justify-center gap-2 text-sm">
+                  <div style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '12px'
+                  }}>
                     {agentConnected ? (
-                      <span className="text-green-600 font-medium">🤖 AI Agent Active</span>
+                      <span style={{ color: '#059669', fontWeight: '500' }}>
+                        🤖 AI Agent Active
+                      </span>
                     ) : (
-                      <span className="text-yellow-600">🤖 AI Agent Connecting...</span>
+                      <span style={{ color: '#d97706' }}>
+                        🤖 AI Agent Connecting...
+                      </span>
                     )}
                   </div>
                 )}
               </div>
 
               {/* Voice Controls */}
-              <div className="flex flex-col gap-3">
-                {renderConnectionButton()}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                {/* Main Connection Button */}
+                {connectionStatus === 'connecting' ? (
+                  <button
+                    disabled
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '12px 24px',
+                      backgroundColor: '#3b82f6',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: '500',
+                      opacity: 0.5,
+                      cursor: 'not-allowed',
+                      fontSize: '14px'
+                    }}
+                    data-testid="connecting-button"
+                  >
+                    <div style={{
+                      width: '16px',
+                      height: '16px',
+                      border: '2px solid white',
+                      borderTop: '2px solid transparent',
+                      borderRadius: '50%',
+                      animation: 'spin 1s linear infinite'
+                    }}></div>
+                    Connecting...
+                  </button>
+                ) : isConnected ? (
+                  <button
+                    onClick={endVoiceSession}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '12px 24px',
+                      backgroundColor: '#dc2626',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: '500',
+                      cursor: 'pointer',
+                      fontSize: '14px'
+                    }}
+                    data-testid="end-conversation-button"
+                  >
+                    📞 End Conversation
+                  </button>
+                ) : (
+                  <button
+                    onClick={startVoiceSession}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '12px 24px',
+                      backgroundColor: '#059669',
+                      color: 'white',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: '500',
+                      cursor: 'pointer',
+                      fontSize: '14px'
+                    }}
+                    data-testid="start-conversation-button"
+                  >
+                    📞 Start Voice Support
+                  </button>
+                )}
                 
+                {/* Audio Controls */}
                 {isConnected && (
-                  <div className="flex gap-2 justify-center">
+                  <div style={{ display: 'flex', gap: '8px', justifyContent: 'center' }}>
                     <button
                       onClick={toggleMicrophone}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
-                        isAudioEnabled 
-                          ? 'bg-gray-200 hover:bg-gray-300 text-gray-700' 
-                          : 'bg-red-500 hover:bg-red-600 text-white'
-                      }`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '8px 12px',
+                        backgroundColor: isAudioEnabled ? '#f3f4f6' : '#dc2626',
+                        color: isAudioEnabled ? '#374151' : 'white',
+                        border: 'none',
+                        borderRadius: '6px',
+                        fontWeight: '500',
+                        cursor: 'pointer',
+                        fontSize: '12px'
+                      }}
                       data-testid="microphone-toggle"
                     >
-                      {isAudioEnabled ? <Mic size={16} /> : <MicOff size={16} />}
-                      {isAudioEnabled ? 'Mute' : 'Unmute'}
+                      {isAudioEnabled ? '🎤 Mute' : '🔇 Unmute'}
                     </button>
 
                     <button
                       onClick={toggleSpeaker}
-                      className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-colors ${
-                        isSpeakerEnabled 
-                          ? 'bg-gray-200 hover:bg-gray-300 text-gray-700' 
-                          : 'bg-red-500 hover:bg-red-600 text-white'
-                      }`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '4px',
+                        padding: '8px 12px',
+                        backgroundColor: isSpeakerEnabled ? '#f3f4f6' : '#dc2626',
+                        color: isSpeakerEnabled ? '#374151' : 'white',
+                        border: 'none',
+                        borderRadius: '6px',
+                        fontWeight: '500',
+                        cursor: 'pointer',
+                        fontSize: '12px'
+                      }}
                       data-testid="speaker-toggle"
                     >
-                      {isSpeakerEnabled ? <Volume2 size={16} /> : <VolumeX size={16} />}
-                      Speaker
+                      {isSpeakerEnabled ? '🔊 Speaker' : '🔇 Speaker'}
                     </button>
                   </div>
                 )}
               </div>
 
               {error && (
-                <div className="mt-4 p-3 bg-red-100 border border-red-300 text-red-700 rounded-lg text-sm" data-testid="error-message">
+                <div style={{
+                  marginTop: '16px',
+                  padding: '12px',
+                  backgroundColor: '#fef2f2',
+                  border: '1px solid #fecaca',
+                  borderRadius: '6px',
+                  color: '#dc2626',
+                  fontSize: '12px',
+                  textAlign: 'center'
+                }} data-testid="error-message">
                   {error}
                 </div>
               )}
@@ -509,62 +657,144 @@ const VoiceSupport = () => {
           </div>
 
           {/* Status and Info Section */}
-          <div className="w-1/2 bg-white flex flex-col">
-            <div className="p-4 bg-gray-50 border-b">
-              <h2 className="text-xl font-semibold text-gray-800 flex items-center gap-2">
-                <MessageSquare size={20} />
-                Voice Session Status
+          <div style={{ width: '50%', backgroundColor: 'white', display: 'flex', flexDirection: 'column' }}>
+            <div style={{
+              padding: '16px',
+              backgroundColor: '#f9fafb',
+              borderBottom: '1px solid #e5e7eb'
+            }}>
+              <h2 style={{
+                fontSize: '18px',
+                fontWeight: '600',
+                color: '#374151',
+                margin: '0 0 4px 0',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}>
+                💬 Voice Session Status
               </h2>
-              <p className="text-sm text-gray-600 mt-1">Real-time voice communication with AI</p>
+              <p style={{
+                fontSize: '12px',
+                color: '#6b7280',
+                margin: 0
+              }}>
+                Real-time voice communication with AI
+              </p>
             </div>
 
             {/* Session Info */}
-            <div className="flex-1 p-6 space-y-4">
+            <div style={{ flex: 1, padding: '24px' }}>
               {sessionData ? (
-                <div className="space-y-3">
-                  <div className="bg-gray-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-gray-800 mb-2">Session Details</h3>
-                    <div className="space-y-2 text-sm">
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Session ID:</span>
-                        <span className="font-mono">{sessionData.session_id.slice(0, 12)}...</span>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div style={{
+                    backgroundColor: '#f9fafb',
+                    padding: '16px',
+                    borderRadius: '8px'
+                  }}>
+                    <h3 style={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: '#374151',
+                      margin: '0 0 12px 0'
+                    }}>
+                      Session Details
+                    </h3>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#6b7280' }}>Session ID:</span>
+                        <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>
+                          {sessionData.session_id.slice(0, 12)}...
+                        </span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">Channel:</span>
-                        <span className="font-mono">{sessionData.channel_name}</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#6b7280' }}>Channel:</span>
+                        <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>
+                          {sessionData.channel_name}
+                        </span>
                       </div>
-                      <div className="flex justify-between">
-                        <span className="text-gray-600">User UID:</span>
-                        <span className="font-mono">{sessionData.user_uid}</span>
+                      <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                        <span style={{ color: '#6b7280' }}>User UID:</span>
+                        <span style={{ fontFamily: 'monospace', fontSize: '11px' }}>
+                          {sessionData.user_uid}
+                        </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="bg-blue-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-blue-800 mb-2">Voice Features</h3>
-                    <ul className="space-y-1 text-sm text-blue-700">
-                      <li>• Real-time voice conversation</li>
-                      <li>• AI-powered responses</li>
-                      <li>• Professional voice synthesis</li>
-                      <li>• Low-latency communication</li>
+                  <div style={{
+                    backgroundColor: '#eff6ff',
+                    padding: '16px',
+                    borderRadius: '8px'
+                  }}>
+                    <h3 style={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: '#1d4ed8',
+                      margin: '0 0 8px 0'
+                    }}>
+                      Voice Features
+                    </h3>
+                    <ul style={{
+                      margin: 0,
+                      padding: '0 0 0 16px',
+                      fontSize: '12px',
+                      color: '#1e40af'
+                    }}>
+                      <li>Real-time voice conversation</li>
+                      <li>AI-powered responses</li>
+                      <li>Professional voice synthesis</li>
+                      <li>Low-latency communication</li>
                     </ul>
                   </div>
 
-                  <div className="bg-green-50 p-4 rounded-lg">
-                    <h3 className="font-semibold text-green-800 mb-2">How to Use</h3>
-                    <ol className="space-y-1 text-sm text-green-700">
-                      <li>1. Ensure your microphone is working</li>
-                      <li>2. Wait for AI agent to connect</li>
-                      <li>3. Start speaking naturally</li>
-                      <li>4. Listen to AI responses</li>
+                  <div style={{
+                    backgroundColor: '#f0fdf4',
+                    padding: '16px',
+                    borderRadius: '8px'
+                  }}>
+                    <h3 style={{
+                      fontSize: '14px',
+                      fontWeight: '600',
+                      color: '#166534',
+                      margin: '0 0 8px 0'
+                    }}>
+                      How to Use
+                    </h3>
+                    <ol style={{
+                      margin: 0,
+                      padding: '0 0 0 16px',
+                      fontSize: '12px',
+                      color: '#15803d'
+                    }}>
+                      <li>Ensure your microphone is working</li>
+                      <li>Wait for AI agent to connect</li>
+                      <li>Start speaking naturally</li>
+                      <li>Listen to AI responses</li>
                     </ol>
                   </div>
                 </div>
               ) : (
-                <div className="text-center text-gray-500 py-8">
-                  <Phone size={48} className="mx-auto mb-4 text-gray-300" />
-                  <h3 className="text-lg font-medium text-gray-700 mb-2">Ready to Start</h3>
-                  <p className="text-sm">Click "Start Voice Support" to begin your conversation with our AI agent</p>
+                <div style={{
+                  textAlign: 'center',
+                  color: '#6b7280',
+                  paddingTop: '40px'
+                }}>
+                  <div style={{ fontSize: '48px', marginBottom: '16px' }}>📞</div>
+                  <h3 style={{
+                    fontSize: '16px',
+                    fontWeight: '500',
+                    color: '#374151',
+                    margin: '0 0 8px 0'
+                  }}>
+                    Ready to Start
+                  </h3>
+                  <p style={{
+                    fontSize: '12px',
+                    margin: 0
+                  }}>
+                    Click "Start Voice Support" to begin your conversation with our AI agent
+                  </p>
                 </div>
               )}
             </div>
@@ -572,15 +802,36 @@ const VoiceSupport = () => {
         </div>
 
         {/* Footer */}
-        <div className="bg-gray-50 px-6 py-4 text-center text-sm text-gray-600">
-          <p>Powered by Agora WebRTC • AI Voice Agent • Secure & Private</p>
+        <div style={{
+          backgroundColor: '#f9fafb',
+          padding: '16px 24px',
+          textAlign: 'center',
+          fontSize: '12px',
+          color: '#6b7280',
+          borderTop: '1px solid #e5e7eb'
+        }}>
+          <p style={{ margin: '0 0 4px 0' }}>
+            Powered by Agora WebRTC • AI Voice Agent • Secure & Private
+          </p>
           {sessionData && (
-            <p className="mt-1 text-xs text-gray-500">
+            <p style={{
+              margin: 0,
+              fontSize: '10px',
+              color: '#9ca3af'
+            }}>
               Session started at {new Date(sessionData.created_at).toLocaleTimeString()}
             </p>
           )}
         </div>
       </div>
+
+      {/* Simple CSS Animation */}
+      <style jsx>{`
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      `}</style>
     </div>
   );
 };
